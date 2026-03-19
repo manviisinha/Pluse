@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PULSE — Live News Intelligence</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+
+  <!-- Ambient FX -->
+  <div class="ambient">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="grid-overlay"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="/" class="brand">
+      <div class="brand-icon"><span>P</span></div>
+      <div>
+        <div class="brand-name">PULSE</div>
+        <div class="brand-sub">Live News Intelligence</div>
+      </div>
+    </a>
+    
+    <div class="ticker-wrap">
+      <div class="ticker-track" id="ticker">
+        <span class="tick-item"><span class="tick-dot">●</span> <strong>Initializing secure feed...</strong></span>
+        <span class="tick-item"><span class="tick-dot">●</span> <strong>Connecting to local model...</strong></span>
+      </div>
+    </div>
+    
+    <div class="live-pill">
+      <div class="live-dot"></div>LIVE
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <h1 class="hero-title" id="hero-title">🇮🇳 India — Breaking Now</h1>
+        <p class="hero-desc" id="hero-desc">Live coverage of India's economy, politics, sports, technology, and culture — powered by AI intelligence.</p>
+      </div>
+      
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-val" id="stat-count">--</span>
+          <span class="hero-stat-lbl">Articles</span>
+        </div>
+        <div class="hero-stat-div"></div>
+        <div class="hero-stat">
+          <span class="hero-stat-val" id="stat-time">--:--</span>
+          <span class="hero-stat-lbl">Last Update</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Content Section -->
+  <main class="section">
+    <div class="filters">
+      <button class="filter-btn active" data-cat="india" onclick="switchCat('india', this)">
+        🇮🇳 India
+      </button>
+      <button class="filter-btn" data-cat="tech" onclick="switchCat('tech', this)">
+        ⚡ Tech
+      </button>
+      <button class="filter-btn" data-cat="social" onclick="switchCat('social', this)">
+        📱 Social
+      </button>
+      <button class="filter-btn" data-cat="world" onclick="switchCat('world', this)">
+        🌐 World
+      </button>
+      <button class="filter-btn" data-cat="all" onclick="switchCat('all', this)">
+        📰 All Stories
+      </button>
+
+      <button id="refresh-btn" class="refresh-btn" onclick="loadNews(activeCat)">
+        <span class="refresh-icon">↻</span> Refresh
+      </button>
+    </div>
+
+    <!-- News Grid Container -->
+    <div id="news-feed">
+      <!-- Cards rendered via JS -->
+    </div>
+  </main>
+
+  <footer class="footer">
+    PULSE &copy; 2026 — AI News Command Center &middot; Powered by Groq + GNews (Live)
+  </footer>
+
+  <!-- Floating Chat Button -->
+  <button id="chat-fab" class="chat-fab" aria-label="Open Pulse AI Chat" onclick="toggleChat()">
+    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+    </svg>
+    <div class="chat-fab-dot"></div>
+  </button>
+
+  <!-- Chat Backdrop -->
+  <div id="chat-backdrop" class="chat-backdrop" onclick="toggleChat()"></div>
+
+  <!-- Chat Drawer -->
+  <div id="chat-drawer" class="chat-drawer">
+    <div class="chat-head">
+      <div class="chat-head-row">
+        <div class="chat-avatar">✦</div>
+        <div>
+          <div class="chat-name">Pulse AI Assistant</div>
+          <div class="chat-model">GROQ &middot; LLAMA-3 8B &middot; 🇮🇳 INDIA LIVE</div>
+        </div>
+        <button class="chat-close" onclick="toggleChat()" aria-label="Close chat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="chat-meta">
+        <span class="chat-ctx" title="The AI knows about these stories"><span id="chat-ctx-count">0</span>&nbsp;Articles in Context</span>
+      </div>
+    </div>
+
+    <div id="chat-messages" class="chat-messages">
+      <div class="msg bot">
+        <div class="msg-bubble">
+          Namaste! 👋 I'm <strong>Pulse AI</strong>, your personal news analyst powered by Groq and Llama 3.<br><br>
+          I have real-time access to the headlines currently on your screen. You can ask me to:<br><br>
+          • <em>"Summarize the top India stories"</em><br>
+          • <em>"Are there any big tech announcements?"</em><br>
+          • <em>"Give me a 3-bullet briefing on World news"</em>
+        </div>
+        <div class="msg-time">Just now</div>
+      </div>
+    </div>
+
+    <div class="chat-chips">
+      <button class="chat-chip" onclick="quickAsk('Give me a 3-bullet summary of today\'s top stories')">📋 Quick Brief</button>
+      <button class="chat-chip" onclick="quickAsk('What are the major political headlines?')">🏛️ Politics</button>
+      <button class="chat-chip" onclick="quickAsk('Any important tech updates today?')">⚡ Tech</button>
+      <button class="chat-chip" onclick="quickAsk('What\'s happening in the World?')">🌐 Global</button>
+    </div>
+
+    <div class="chat-input-wrap">
+      <div class="chat-input-box">
+        <textarea id="chat-input" class="chat-textarea" rows="1" placeholder="Ask AI about today's news..." onkeydown="chatKeyDown(event)" oninput="autoResize(this)"></textarea>
+        <button id="chat-send-btn" class="chat-send-btn" aria-label="Send message" onclick="sendChat()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=3"></script>
+</body>
+</html>
